@@ -20,9 +20,8 @@ jobs:
           channel: 'stable'
       - run: flutter create --project-name digital_shield_app2 .
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --release --no-tree-shake-icons
       - uses: actions/upload-artifact@v4
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-
